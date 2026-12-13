@@ -22,7 +22,7 @@
         "bitexpert/phpstan-magento": "^0.45",
         "magento/magento-coding-standard": "^42",
         "phpstan/phpstan": "^2.1",
-        "phpunit/phpunit": "^10.5"
+        "phpunit/phpunit": "^13.5"
     },
     "autoload": {
         "files": [
