@@ -1,0 +1,11 @@
+<?xml version="1.0"?>
+<ruleset name="Dutify_LandedCost">
+    <description>Magento 2 coding standard (Marketplace EQP level) for Dutify_LandedCost.</description>
+    <file>.</file>
+    <exclude-pattern>vendor/*</exclude-pattern>
+    <exclude-pattern>dev/*</exclude-pattern>
+    <arg name="extensions" value="php,phtml,xml,graphqls"/>
+    <arg name="colors"/>
+    <arg value="sp"/>
+    <rule ref="Magento2"/>
+</ruleset>

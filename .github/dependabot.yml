@@ -1,0 +1,9 @@
+version: 2
+updates:
+  - package-ecosystem: "composer"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # magento/* constraints track supported Magento releases; bump them by hand.
+    ignore:
+      - dependency-name: "magento/*"

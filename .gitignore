@@ -1,0 +1,9 @@
+/vendor/
+/composer.lock
+/.phpunit.cache/
+/.phpunit.result.cache
+/test-results/
+/coverage/
+/dev/magento/
+.DS_Store
+.idea/

@@ -1,0 +1,81 @@
+version: 2.1
+
+# Supported Magento lines and the PHP versions each officially supports.
+# Every magento/* module we depend on ends in the same patch digit as the
+# Magento release (2.4.7 -> framework 103.0.7, module-quote 101.2.7, ...),
+# so one parameter pins the whole set, including -pN security releases.
+
+commands:
+  install-for-magento:
+    parameters:
+      line:
+        type: string
+    steps:
+      - run:
+          name: Resolve dependencies for Magento 2.4.<< parameters.line >>
+          command: |
+            n=<< parameters.line >>
+            composer update --no-interaction --no-progress --prefer-dist -W \
+              --with "magento/framework:103.0.${n}.*" \
+              --with "magento/module-catalog:104.0.${n}.*" \
+              --with "magento/module-checkout:100.4.${n}.*" \
+              --with "magento/module-config:101.2.${n}.*" \
+              --with "magento/module-quote:101.2.${n}.*" \
+              --with "magento/module-sales:103.0.${n}.*" \
+              --with "magento/module-store:101.1.${n}.*"
+            composer show magento/framework | grep -m1 versions
+
+jobs:
+  static:
+    docker:
+      - image: cimg/php:8.4
+    steps:
+      - checkout
+      - install-for-magento:
+          line: "9"
+      - run:
+          name: PHP syntax check
+          command: composer lint
+      - run:
+          name: Magento coding standard
+          command: vendor/bin/phpcs --report=full
+      - run:
+          name: PHPStan
+          command: vendor/bin/phpstan analyse --memory-limit=1G --no-progress
+
+  unit:
+    parameters:
+      php:
+        type: string
+      line:
+        type: string
+    docker:
+      - image: cimg/php:<< parameters.php >>
+    steps:
+      - checkout
+      - install-for-magento:
+          line: << parameters.line >>
+      - run:
+          name: PHPUnit (Magento 2.4.<< parameters.line >>, PHP << parameters.php >>)
+          command: vendor/bin/phpunit --log-junit test-results/junit.xml
+      - store_test_results:
+          path: test-results
+
+workflows:
+  ci:
+    jobs:
+      - static
+      - unit:
+          name: unit-2.4.<< matrix.line >>-php<< matrix.php >>
+          matrix:
+            parameters:
+              line: ["7", "8", "9"]
+              php: ["8.2", "8.3", "8.4", "8.5"]
+            exclude:
+              # 2.4.7 supports PHP 8.2-8.3
+              - { line: "7", php: "8.4" }
+              - { line: "7", php: "8.5" }
+              # 2.4.8 supports PHP 8.2-8.4
+              - { line: "8", php: "8.5" }
+              # 2.4.9 supports PHP 8.3-8.5
+              - { line: "9", php: "8.2" }
