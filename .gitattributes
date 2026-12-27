@@ -1,6 +1,7 @@
 /.circleci export-ignore
 /.github export-ignore
 /dev export-ignore
+/docs export-ignore
 /packages export-ignore
 /Test export-ignore
 /PLAN.md export-ignore
