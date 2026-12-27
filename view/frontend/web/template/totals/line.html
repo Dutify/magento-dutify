@@ -1,0 +1,14 @@
+<!--
+/**
+ * Copyright © Dutify. All rights reserved.
+ * See LICENSE.txt for license details.
+ */
+-->
+<!-- ko if: isDisplayed() -->
+<tr class="totals dutify-duties">
+    <th class="mark" scope="row" data-bind="text: getTitle()"></th>
+    <td class="amount" data-bind="attr: {'data-th': getTitle()}">
+        <span class="price" data-bind="text: getValue()"></span>
+    </td>
+</tr>
+<!-- /ko -->

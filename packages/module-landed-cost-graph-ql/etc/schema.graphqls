@@ -1,0 +1,27 @@
+# Copyright © Dutify. All rights reserved.
+# See LICENSE.txt for license details.
+
+type CartPrices {
+    dutify_landed_cost: DutifyLandedCost @doc(description: "Import duties and taxes for the cart. Null when they do not apply or have not been calculated yet.") @resolver(class: "Dutify\\LandedCostGraphQl\\Model\\Resolver\\CartLandedCost")
+}
+
+type OrderTotal {
+    dutify_landed_cost: DutifyLandedCost @doc(description: "Import duties and taxes for the order. Null when none were calculated.") @resolver(class: "Dutify\\LandedCostGraphQl\\Model\\Resolver\\OrderLandedCost")
+}
+
+type DutifyLandedCost @doc(description: "Import duties and taxes calculated by Dutify.") {
+    label: String! @doc(description: "The label configured by the merchant.")
+    amount: Money! @doc(description: "The duties and taxes. Part of the grand total only when `mode` is `DDP`.")
+    mode: DutifyLandedCostModeEnum! @doc(description: "Whether the amount is charged at checkout or is an estimate.")
+    handling_fee: DutifyHandlingFee @doc(description: "The handling fee, when the merchant shows it separately from `amount`. Part of the grand total.")
+}
+
+type DutifyHandlingFee @doc(description: "A handling fee charged in addition to import duties and taxes.") {
+    label: String! @doc(description: "The label configured by the merchant.")
+    amount: Money! @doc(description: "The handling fee.")
+}
+
+enum DutifyLandedCostModeEnum @doc(description: "How import duties and taxes are paid.") {
+    DDP @doc(description: "Delivered duty paid: charged at checkout and included in the grand total.")
+    DDU @doc(description: "Delivered duty unpaid: an estimate the buyer pays on delivery. Not included in the grand total.")
+}

@@ -1,9 +1,10 @@
 version: 2.1
 
-# Supported Magento lines and the PHP versions each officially supports.
-# Every magento/* module we depend on ends in the same patch digit as the
-# Magento release (2.4.7 -> framework 103.0.7, module-quote 101.2.7, ...),
-# so one parameter pins the whole set, including -pN security releases.
+# dev/ci/magento-pins.php pins every magento/* package to the versions that a Magento release
+# ships with. Composer would otherwise mix in modules from newer releases.
+#
+# The markoshust/magento-php images have every PHP extension that Magento requires. CircleCI's own
+# cimg/php images lack ext-xsl.
 
 commands:
   install-for-magento:
@@ -14,25 +15,29 @@ commands:
       - run:
           name: Resolve dependencies for Magento 2.4.<< parameters.line >>
           command: |
-            n=<< parameters.line >>
-            composer update --no-interaction --no-progress --prefer-dist -W \
-              --with "magento/framework:103.0.${n}.*" \
-              --with "magento/module-catalog:104.0.${n}.*" \
-              --with "magento/module-checkout:100.4.${n}.*" \
-              --with "magento/module-config:101.2.${n}.*" \
-              --with "magento/module-quote:101.2.${n}.*" \
-              --with "magento/module-sales:103.0.${n}.*" \
-              --with "magento/module-store:101.1.${n}.*"
+            pins=$(php dev/ci/magento-pins.php 2.4.<< parameters.line >>)
+            composer update --no-interaction --no-progress --prefer-dist -W $pins
             composer show magento/framework | grep -m1 versions
 
 jobs:
   static:
+    parameters:
+      php:
+        type: string
+      line:
+        type: string
     docker:
-      - image: cimg/php:8.4
+      - image: markoshust/magento-php:<< parameters.php >>-fpm
+        user: root
     steps:
       - checkout
+      - run:
+          name: Validate composer.json files
+          command: |
+            composer validate --strict --no-check-publish
+            composer validate --strict --no-check-publish packages/module-landed-cost-graph-ql/composer.json
       - install-for-magento:
-          line: "9"
+          line: << parameters.line >>
       - run:
           name: PHP syntax check
           command: composer lint
@@ -41,7 +46,7 @@ jobs:
           command: vendor/bin/phpcs --report=full
       - run:
           name: PHPStan
-          command: vendor/bin/phpstan analyse --memory-limit=1G --no-progress
+          command: vendor/bin/phpstan analyse --memory-limit=2G --no-progress
 
   unit:
     parameters:
@@ -50,7 +55,8 @@ jobs:
       line:
         type: string
     docker:
-      - image: cimg/php:<< parameters.php >>
+      - image: markoshust/magento-php:<< parameters.php >>-fpm
+        user: root
     steps:
       - checkout
       - install-for-magento:
@@ -61,10 +67,60 @@ jobs:
       - store_test_results:
           path: test-results
 
+  # Installs a complete Magento store and runs Test/Integration against it.
+  integration:
+    docker:
+      - image: markoshust/magento-php:8.5-fpm-3
+        user: root
+        environment:
+          TESTS_DB_HOST: 127.0.0.1
+          TESTS_DB_USER: root
+          TESTS_DB_PASSWORD: magento
+          TESTS_OPENSEARCH_HOST: 127.0.0.1
+      - image: mariadb:12.3
+        command: --log_bin_trust_function_creators=1
+        environment:
+          MARIADB_ROOT_PASSWORD: magento
+          MARIADB_DATABASE: magento_integration_tests
+      - image: markoshust/magento-opensearch:3-1
+        environment:
+          discovery.type: single-node
+          DISABLE_SECURITY_PLUGIN: "true"
+          OPENSEARCH_JAVA_OPTS: -Xms512m -Xmx512m
+    resource_class: large
+    steps:
+      - checkout:
+          path: /module
+      - run:
+          name: Install Magento 2.4.9 with the module
+          command: bash /module/dev/ci/create-store.sh 2.4.9 /store /module
+      - run:
+          name: Wait for MariaDB and OpenSearch
+          command: |
+            for i in $(seq 60); do
+              mariadb-admin ping -h127.0.0.1 -uroot -pmagento --silent \
+                && curl -fs http://127.0.0.1:9200/_cat/health && exit 0
+              sleep 2
+            done
+            exit 1
+      - run:
+          name: Integration tests
+          command: bash /module/dev/ci/run-integration-tests.sh /store /module/test-results
+      - store_test_results:
+          path: /module/test-results
+
 workflows:
   ci:
     jobs:
-      - static
+      - static:
+          name: static-2.4.<< matrix.line >>-php<< matrix.php >>
+          matrix:
+            parameters:
+              line: ["7", "9"]
+              php: ["8.2", "8.4"]
+            exclude:
+              - { line: "7", php: "8.4" }
+              - { line: "9", php: "8.2" }
       - unit:
           name: unit-2.4.<< matrix.line >>-php<< matrix.php >>
           matrix:
@@ -75,7 +131,10 @@ workflows:
               # 2.4.7 supports PHP 8.2-8.3
               - { line: "7", php: "8.4" }
               - { line: "7", php: "8.5" }
-              # 2.4.8 supports PHP 8.2-8.4
+              # 2.4.8 supports PHP 8.3-8.4
+              - { line: "8", php: "8.2" }
               - { line: "8", php: "8.5" }
-              # 2.4.9 supports PHP 8.3-8.5
+              # 2.4.9 supports PHP 8.4-8.5
               - { line: "9", php: "8.2" }
+              - { line: "9", php: "8.3" }
+      - integration

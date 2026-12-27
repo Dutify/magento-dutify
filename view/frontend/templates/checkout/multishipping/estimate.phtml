@@ -1,0 +1,23 @@
+<?php
+/**
+ * Copyright © Dutify. All rights reserved.
+ * See LICENSE.txt for license details.
+ */
+
+/** @var \Magento\Checkout\Block\Total\DefaultTotal $block */
+/** @var \Magento\Framework\Escaper $escaper */
+
+/** @var \Magento\Checkout\Helper\Data $checkoutHelper */
+$checkoutHelper = $block->getData('checkoutHelper');
+$total = $block->getTotal();
+?>
+<tr class="totals dutify-estimate">
+    <th colspan="<?= $escaper->escapeHtmlAttr($block->getColspan()) ?>" class="mark" scope="row">
+        <?= $escaper->escapeHtml($total->getTitle()) ?>
+        <br/>
+        <small><?= $escaper->escapeHtml(__('Not included in the order total')) ?></small>
+    </th>
+    <td class="amount" data-th="<?= $escaper->escapeHtmlAttr($total->getTitle()) ?>">
+        <?= $escaper->escapeHtml($checkoutHelper->formatPrice($total->getValue()), ['span']) ?>
+    </td>
+</tr>

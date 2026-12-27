@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Dutify. All rights reserved.
+ * See LICENSE.txt for license details.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Sales:etc/sales.xsd">
+    <section name="quote">
+        <group name="totals">
+            <item name="dutify_landed_cost" instance="Dutify\LandedCost\Model\Total\Quote\LandedCost" sort_order="500"/>
+        </group>
+    </section>
+    <section name="order_invoice">
+        <group name="totals">
+            <item name="dutify_landed_cost" instance="Dutify\LandedCost\Model\Total\Invoice\LandedCost" sort_order="300"/>
+        </group>
+    </section>
+    <section name="order_creditmemo">
+        <group name="totals">
+            <item name="dutify_landed_cost" instance="Dutify\LandedCost\Model\Total\Creditmemo\LandedCost" sort_order="350"/>
+        </group>
+    </section>
+</config>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
-         bootstrap="vendor/autoload.php"
+         bootstrap="Test/Unit/bootstrap.php"
          cacheDirectory=".phpunit.cache"
          colors="true"
          failOnWarning="true"
@@ -9,6 +9,7 @@
     <testsuites>
         <testsuite name="unit">
             <directory>Test/Unit</directory>
+            <directory>packages/module-landed-cost-graph-ql/Test/Unit</directory>
         </testsuite>
     </testsuites>
     <source>
@@ -18,6 +19,7 @@
         <exclude>
             <directory>vendor</directory>
             <directory>Test</directory>
+            <directory>packages/module-landed-cost-graph-ql/Test</directory>
             <directory>dev</directory>
         </exclude>
     </source>

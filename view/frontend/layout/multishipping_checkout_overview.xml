@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Dutify. All rights reserved.
+ * See LICENSE.txt for license details.
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <body>
+        <referenceBlock name="totals">
+            <!-- Magento looks up total renderers by the name "<total code>_total_renderer" -->
+            <block class="Magento\Checkout\Block\Total\DefaultTotal"
+                   name="dutify_ddu_total_renderer"
+                   template="Dutify_LandedCost::checkout/multishipping/estimate.phtml"/>
+        </referenceBlock>
+    </body>
+</page>

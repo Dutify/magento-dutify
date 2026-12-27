@@ -1,0 +1,44 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Dutify. All rights reserved.
+ * See LICENSE.txt for license details.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <dutify>
+            <general>
+                <enabled>0</enabled>
+                <api_key backend_model="Dutify\LandedCost\Model\Config\Backend\ApiKey"/>
+                <api_base_url>https://dutify.com</api_base_url>
+            </general>
+            <calculation>
+                <restrict_destinations>0</restrict_destinations>
+                <include_duty>1</include_duty>
+                <include_sales_tax>1</include_sales_tax>
+                <include_additional_taxes>1</include_additional_taxes>
+                <include_excise>1</include_excise>
+                <use_preferential_rates>0</use_preferential_rates>
+                <calculate_on_cart>0</calculate_on_cart>
+                <default_transport_mode>postal</default_transport_mode>
+            </calculation>
+            <checkout>
+                <mode>ddp</mode>
+                <duty_label>Import duties &amp; taxes</duty_label>
+                <ddu_label>Import duties &amp; taxes (payable on delivery)</ddu_label>
+                <on_failure>allow</on_failure>
+            </checkout>
+        </dutify>
+        <sales>
+            <totals_sort>
+                <!-- Storefront JavaScript sorts by line, the server by collector -->
+                <dutify_landed_cost>50</dutify_landed_cost>
+                <dutify>50</dutify>
+                <dutify_handling>55</dutify_handling>
+                <dutify_ddu>110</dutify_ddu>
+            </totals_sort>
+        </sales>
+    </default>
+</config>

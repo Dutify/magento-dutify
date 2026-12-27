@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Dutify. All rights reserved.
+ * See LICENSE.txt for license details.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Sales:etc/pdf_file.xsd">
+    <totals>
+        <total name="dutify">
+            <title translate="true">Import duties &amp; taxes</title>
+            <source_field>dutify_amount</source_field>
+            <model>Dutify\LandedCost\Model\Pdf\DutyTotal</model>
+            <font_size>7</font_size>
+            <display_zero>false</display_zero>
+            <sort_order>450</sort_order>
+        </total>
+        <total name="dutify_handling">
+            <title translate="true">Duties handling fee</title>
+            <source_field>dutify_handling_amount</source_field>
+            <model>Dutify\LandedCost\Model\Pdf\DutyTotal</model>
+            <font_size>7</font_size>
+            <display_zero>false</display_zero>
+            <sort_order>460</sort_order>
+        </total>
+    </totals>
+</config>

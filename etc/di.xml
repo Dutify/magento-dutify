@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Dutify. All rights reserved.
+ * See LICENSE.txt for license details.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <virtualType name="Dutify\LandedCost\Logger\Handler" type="Magento\Framework\Logger\Handler\Base">
+        <arguments>
+            <argument name="fileName" xsi:type="string">/var/log/dutify.log</argument>
+        </arguments>
+    </virtualType>
+    <virtualType name="Dutify\LandedCost\Logger\Logger" type="Magento\Framework\Logger\Monolog">
+        <arguments>
+            <argument name="name" xsi:type="string">dutify</argument>
+            <argument name="handlers" xsi:type="array">
+                <item name="system" xsi:type="object">Dutify\LandedCost\Logger\Handler</item>
+            </argument>
+        </arguments>
+    </virtualType>
+    <type name="Dutify\LandedCost\Model\Calculation\Calculator">
+        <arguments>
+            <argument name="logger" xsi:type="object">Dutify\LandedCost\Logger\Logger</argument>
+        </arguments>
+    </type>
+    <type name="Magento\Checkout\Api\TotalsInformationManagementInterface">
+        <plugin name="dutify_mark_cart_estimate" type="Dutify\LandedCost\Plugin\MarkCartEstimate"/>
+    </type>
+    <type name="Magento\Quote\Model\ShippingMethodManagement">
+        <plugin name="dutify_skip_rate_estimates" type="Dutify\LandedCost\Plugin\SkipRateEstimates"/>
+    </type>
+    <type name="Magento\Config\Model\Config\TypePool">
+        <arguments>
+            <argument name="sensitive" xsi:type="array">
+                <item name="dutify/general/api_key" xsi:type="string">1</item>
+            </argument>
+            <argument name="environment" xsi:type="array">
+                <item name="dutify/general/api_base_url" xsi:type="string">1</item>
+            </argument>
+        </arguments>
+    </type>
+    <type name="Magento\Sales\Model\Order\CreditmemoDocumentFactory">
+        <plugin name="dutify_use_api_refund_amount" type="Dutify\LandedCost\Plugin\UseApiRefundAmount"/>
+    </type>
+</config>

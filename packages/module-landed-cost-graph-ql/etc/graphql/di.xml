@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Dutify. All rights reserved.
+ * See LICENSE.txt for license details.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <virtualType name="Magento\QuoteGraphQl\Helper\Error\PlaceOrderMessageFormatter">
+        <arguments>
+            <argument name="messageFormatters" xsi:type="array">
+                <item name="dutify" xsi:type="object">Dutify\LandedCostGraphQl\Model\DutiesExceptionFormatter</item>
+            </argument>
+        </arguments>
+    </virtualType>
+</config>

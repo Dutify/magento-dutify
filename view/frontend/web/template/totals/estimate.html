@@ -1,0 +1,18 @@
+<!--
+/**
+ * Copyright © Dutify. All rights reserved.
+ * See LICENSE.txt for license details.
+ */
+-->
+<!-- ko if: isDisplayed() -->
+<tr class="totals dutify-estimate">
+    <th class="mark" scope="row">
+        <span data-bind="text: getTitle()"></span>
+        <br>
+        <small data-bind="i18n: 'Not included in the order total'"></small>
+    </th>
+    <td class="amount" data-bind="attr: {'data-th': getTitle()}">
+        <span class="price" data-bind="text: getValue()"></span>
+    </td>
+</tr>
+<!-- /ko -->

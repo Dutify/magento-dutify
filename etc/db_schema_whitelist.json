@@ -1,0 +1,64 @@
+{
+    "quote_address": {
+        "column": {
+            "dutify_amount": true,
+            "base_dutify_amount": true,
+            "dutify_handling_amount": true,
+            "base_dutify_handling_amount": true,
+            "dutify_mode": true,
+            "dutify_label": true,
+            "dutify_handling_label": true,
+            "dutify_status": true,
+            "dutify_calculation_id": true,
+            "dutify_request_hash": true,
+            "dutify_breakdown": true
+        }
+    },
+    "sales_order": {
+        "column": {
+            "dutify_amount": true,
+            "base_dutify_amount": true,
+            "dutify_handling_amount": true,
+            "base_dutify_handling_amount": true,
+            "dutify_mode": true,
+            "dutify_label": true,
+            "dutify_handling_label": true,
+            "dutify_status": true,
+            "dutify_calculation_id": true,
+            "dutify_request_hash": true,
+            "dutify_breakdown": true
+        }
+    },
+    "sales_invoice": {
+        "column": {
+            "dutify_amount": true,
+            "base_dutify_amount": true,
+            "dutify_handling_amount": true,
+            "base_dutify_handling_amount": true,
+            "dutify_mode": true,
+            "dutify_label": true,
+            "dutify_handling_label": true
+        }
+    },
+    "sales_creditmemo": {
+        "column": {
+            "dutify_amount": true,
+            "base_dutify_amount": true,
+            "dutify_handling_amount": true,
+            "base_dutify_handling_amount": true,
+            "dutify_mode": true,
+            "dutify_label": true,
+            "dutify_handling_label": true
+        }
+    },
+    "quote_item": {
+        "column": {
+            "dutify_hs_code": true
+        }
+    },
+    "sales_order_item": {
+        "column": {
+            "dutify_hs_code": true
+        }
+    }
+}

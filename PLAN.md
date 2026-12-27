@@ -16,7 +16,7 @@ A PHP module (`Dutify_LandedCost`, composer `dutify/module-landed-cost`) that ru
 |---|---|
 | Distribution | Public GitHub repo `Dutify/magento-dutify` and Packagist. Adobe Marketplace later, once the terms on "converted indirect SaaS leads" (15%) are checked. |
 | Checkout mechanism | A custom quote total, not a carrier. Magento allows extra totals at checkout natively. |
-| Customs value per item | The price after cart discounts: `(base_row_total − base_discount_amount) / qty`, excluding tax. woo-dutify sends the list price; this is deliberately different. |
+| Customs value per item | The price after cart discounts: `(base_row_total − base_discount_amount + base_discount_tax_compensation_amount) / qty`, excluding tax. woo-dutify sends the list price; this is deliberately different. |
 | When to calculate | By default, only once a shipping method is selected, which avoids a zero-shipping call followed by a second one. Merchants can enable calculation on the cart page estimate. |
 | Currency | Base currency in and out. Magento converts to the quote currency for display. |
 | Front ends in v1 | Luma and GraphQL. Hyvä comes in v1.1 as a separate compat package. |
@@ -54,7 +54,7 @@ Origin comes from the native `country_of_manufacture` attribute.
 1. **The `dutify_landed_cost` total collector.** It is declared in `etc/sales.xml`, sorted after shipping and discount, before grand total, and is not taxed. It runs per shipping address and skips the call when:
    - The module is disabled, or there is no key.
    - There is no destination country yet, or the method is not selected (unless cart-page calculation is on).
-   - The order is domestic.
+   - The order is domestic, or both countries are in the EU (no import duty or import VAT is due).
    - The destination is not allowed.
    - Every item is exempt or virtual.
 2. **Line items.** These come from the address items.
@@ -62,7 +62,7 @@ Origin comes from the native `country_of_manufacture` attribute.
    - For bundles, the children supply both.
    - `external_id` = the quote item ID.
 3. **Request fields:**
-   - `shipping_cost` = the address `base_shipping_amount`.
+   - `shipping_cost` = the address `base_shipping_amount` minus `base_shipping_discount_amount`, so it is after discounts like the item prices.
    - `mode_of_transport` comes from the carrier map.
    - `external_reference` = `magento:<store code>:<quote id>`.
    - `?output_currency_code=<base>`.
@@ -70,28 +70,29 @@ Origin comes from the native `country_of_manufacture` attribute.
    - Dutify only charges a credit when a new result is saved, and the server-side cache lasts 2 minutes. Magento collects totals many times per request, so we cache client-side.
    - The SHA-256 of the request payload is stored on the quote address together with the result.
    - There is also a 10-minute entry in a module cache type.
-   - The API is only called when the hash changes.
+   - The API is only called when the hash changes, or after 24 hours.
+   - After a failure, the module waits 30 seconds before calling again, so an outage doesn't slow down every page.
 5. **Applying the result.**
    - DDP: `dutify_amount` and `base_dutify_amount` are added to the address totals, with an optional separate handling fee line.
    - DDU: nothing is added to the grand total. The amount is stored for the estimate row.
    - Both: `dutify_calculation_id` and the per-item HS codes are stored.
 6. **API client.**
-   - 10-second timeout and 2 attempts, as in woo-dutify.
+   - 10-second timeout. A failure within 2 seconds is retried once; a slow one isn't, because Dutify may still finish and bill the first request.
    - User-Agent: `Magento/<edition> <version>; Plugin/<version>`.
    - Failures are logged to `var/log/dutify.log`.
 
 ## Persistence and sales documents
 
 **Columns (`db_schema.xml`):**
-- On `quote_address`, `sales_order`, `sales_invoice` and `sales_creditmemo`: `dutify_amount`, `base_dutify_amount`, `dutify_handling_amount`, `base_dutify_handling_amount`, `dutify_mode`, `dutify_label`.
-- On `quote_address` and `sales_order` only, in addition: `dutify_calculation_id`, `dutify_request_hash`.
+- On `quote_address`, `sales_order`, `sales_invoice` and `sales_creditmemo`: `dutify_amount`, `base_dutify_amount`, `dutify_handling_amount`, `base_dutify_handling_amount`, `dutify_mode`, `dutify_label`, `dutify_handling_label`.
+- On `quote_address` and `sales_order` only, in addition: `dutify_calculation_id`, `dutify_request_hash`, `dutify_status`, `dutify_breakdown` (JSON).
 - On `quote_item` and `sales_order_item`: `dutify_hs_code`.
 
-**Copying from quote to order:** `fieldset.xml`, plus an observer on `sales_model_service_quote_submit_before` as a belt-and-braces measure.
+**Copying from quote to order:** an observer on `sales_model_service_quote_submit_before`, and one for multishipping orders. `fieldset.xml` isn't used, because Magento drops custom fields it copies to an order.
 
 **Invoices:** an invoice total collector puts the full duties on the first invoice, the way shipping works.
 
-**Credit memos:** a credit memo total collector adds an editable "Refund duties" input in the admin credit memo form. It defaults to the amount not yet refunded, mirroring "Refund Shipping".
+**Credit memos:** a credit memo total collector adds an editable "Refund duties" input in the admin credit memo form. It defaults to the amount not yet refunded, mirroring "Refund Shipping". Refunds through the API only include duties when all remaining items are refunded, or when `base_dutify_refund` is given.
 
 **After the order is placed:** an observer adds an order comment with the breakdown, and in DDU mode a note that the amount is payable on delivery. The comment links to `https://dutify.com/landed-cost-results/<id>`.
 
@@ -120,12 +121,12 @@ Origin comes from the native `country_of_manufacture` attribute.
 
 ## Milestones
 
-1. **Scaffold:** repo, composer, CI, local Docker store. *(Repo and CI done 2026-12-13. Store pending.)*
-2. **Config:** settings, API client and key validation, product attributes.
-3. **Checkout:** total collector, caching, Luma cart and checkout display, DDU mode.
-4. **Sales documents:** copying to the order, invoices, credit memos, emails and PDFs, order comment and HS codes.
-5. **GraphQL and admin:** the GraphQL package, admin order create, multi-currency and multi-store checks.
-6. **Hardening and release:** failure modes, integration tests in CI, docs.dutify.com page, Packagist 1.0.0.
+1. **Scaffold:** repo, composer, CI, local Docker store. *(Repo and CI config done 2026-12-13, local store 2026-12-27.)*
+2. **Config:** settings, API client and key validation, product attributes. *(Built 2026-12-27.)*
+3. **Checkout:** total collector, caching, Luma cart and checkout display, DDU mode. *(Built 2026-12-27.)*
+4. **Sales documents:** copying to the order, invoices, credit memos, emails and PDFs, order comment and HS codes. *(Built 2026-12-27.)*
+5. **GraphQL and admin:** the GraphQL package, admin order create, multi-currency and multi-store checks. *(Built 2026-12-27.)*
+6. **Hardening and release:** failure modes, integration tests in CI, docs.dutify.com page, Packagist 1.0.0. *(Failure modes and integration tests built 2026-12-27. Still to do: turn on CircleCI, a test with a live API key, docs page, Packagist release.)*
 
 **After v1:**
 - Hyvä compat package.

@@ -9,3 +9,7 @@ parameters:
         - vendor/*
         - dev/*
         - Test/*
+        - packages/*/Test/*
+    ignoreErrors:
+        # Magento's own signatures use plain arrays, so overrides cannot say more.
+        - identifier: missingType.iterableValue

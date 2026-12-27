@@ -1,0 +1,60 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Dutify. All rights reserved.
+ * See LICENSE.txt for license details.
+ */
+-->
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <table name="quote_address" resource="checkout">
+        <column xsi:type="decimal" name="dutify_amount" scale="4" precision="20" unsigned="false" nullable="true" comment="Dutify Duties And Taxes"/>
+        <column xsi:type="decimal" name="base_dutify_amount" scale="4" precision="20" unsigned="false" nullable="true" comment="Base Dutify Duties And Taxes"/>
+        <column xsi:type="decimal" name="dutify_handling_amount" scale="4" precision="20" unsigned="false" nullable="true" comment="Dutify Handling Fee"/>
+        <column xsi:type="decimal" name="base_dutify_handling_amount" scale="4" precision="20" unsigned="false" nullable="true" comment="Base Dutify Handling Fee"/>
+        <column xsi:type="varchar" name="dutify_mode" nullable="true" length="8" comment="Dutify Mode: ddp Or ddu"/>
+        <column xsi:type="varchar" name="dutify_label" nullable="true" length="255" comment="Dutify Line Label"/>
+        <column xsi:type="varchar" name="dutify_handling_label" nullable="true" length="255" comment="Dutify Handling Fee Label"/>
+        <column xsi:type="varchar" name="dutify_status" nullable="true" length="16" comment="Dutify Calculation Status"/>
+        <column xsi:type="varchar" name="dutify_calculation_id" nullable="true" length="64" comment="Dutify Calculation ID"/>
+        <column xsi:type="varchar" name="dutify_request_hash" nullable="true" length="64" comment="Dutify Request Hash"/>
+        <column xsi:type="text" name="dutify_breakdown" nullable="true" comment="Dutify Calculation Breakdown JSON"/>
+    </table>
+    <table name="sales_order" resource="sales">
+        <column xsi:type="decimal" name="dutify_amount" scale="4" precision="20" unsigned="false" nullable="true" comment="Dutify Duties And Taxes"/>
+        <column xsi:type="decimal" name="base_dutify_amount" scale="4" precision="20" unsigned="false" nullable="true" comment="Base Dutify Duties And Taxes"/>
+        <column xsi:type="decimal" name="dutify_handling_amount" scale="4" precision="20" unsigned="false" nullable="true" comment="Dutify Handling Fee"/>
+        <column xsi:type="decimal" name="base_dutify_handling_amount" scale="4" precision="20" unsigned="false" nullable="true" comment="Base Dutify Handling Fee"/>
+        <column xsi:type="varchar" name="dutify_mode" nullable="true" length="8" comment="Dutify Mode: ddp Or ddu"/>
+        <column xsi:type="varchar" name="dutify_label" nullable="true" length="255" comment="Dutify Line Label"/>
+        <column xsi:type="varchar" name="dutify_handling_label" nullable="true" length="255" comment="Dutify Handling Fee Label"/>
+        <column xsi:type="varchar" name="dutify_status" nullable="true" length="16" comment="Dutify Calculation Status"/>
+        <column xsi:type="varchar" name="dutify_calculation_id" nullable="true" length="64" comment="Dutify Calculation ID"/>
+        <column xsi:type="varchar" name="dutify_request_hash" nullable="true" length="64" comment="Dutify Request Hash"/>
+        <column xsi:type="text" name="dutify_breakdown" nullable="true" comment="Dutify Calculation Breakdown JSON"/>
+    </table>
+    <table name="sales_invoice" resource="sales">
+        <column xsi:type="decimal" name="dutify_amount" scale="4" precision="20" unsigned="false" nullable="true" comment="Dutify Duties And Taxes"/>
+        <column xsi:type="decimal" name="base_dutify_amount" scale="4" precision="20" unsigned="false" nullable="true" comment="Base Dutify Duties And Taxes"/>
+        <column xsi:type="decimal" name="dutify_handling_amount" scale="4" precision="20" unsigned="false" nullable="true" comment="Dutify Handling Fee"/>
+        <column xsi:type="decimal" name="base_dutify_handling_amount" scale="4" precision="20" unsigned="false" nullable="true" comment="Base Dutify Handling Fee"/>
+        <column xsi:type="varchar" name="dutify_mode" nullable="true" length="8" comment="Dutify Mode: ddp Or ddu"/>
+        <column xsi:type="varchar" name="dutify_label" nullable="true" length="255" comment="Dutify Line Label"/>
+        <column xsi:type="varchar" name="dutify_handling_label" nullable="true" length="255" comment="Dutify Handling Fee Label"/>
+    </table>
+    <table name="sales_creditmemo" resource="sales">
+        <column xsi:type="decimal" name="dutify_amount" scale="4" precision="20" unsigned="false" nullable="true" comment="Dutify Duties And Taxes"/>
+        <column xsi:type="decimal" name="base_dutify_amount" scale="4" precision="20" unsigned="false" nullable="true" comment="Base Dutify Duties And Taxes"/>
+        <column xsi:type="decimal" name="dutify_handling_amount" scale="4" precision="20" unsigned="false" nullable="true" comment="Dutify Handling Fee"/>
+        <column xsi:type="decimal" name="base_dutify_handling_amount" scale="4" precision="20" unsigned="false" nullable="true" comment="Base Dutify Handling Fee"/>
+        <column xsi:type="varchar" name="dutify_mode" nullable="true" length="8" comment="Dutify Mode: ddp Or ddu"/>
+        <column xsi:type="varchar" name="dutify_label" nullable="true" length="255" comment="Dutify Line Label"/>
+        <column xsi:type="varchar" name="dutify_handling_label" nullable="true" length="255" comment="Dutify Handling Fee Label"/>
+    </table>
+    <table name="quote_item" resource="checkout">
+        <column xsi:type="varchar" name="dutify_hs_code" nullable="true" length="32" comment="Dutify HS Code"/>
+    </table>
+    <table name="sales_order_item" resource="sales">
+        <column xsi:type="varchar" name="dutify_hs_code" nullable="true" length="32" comment="Dutify HS Code"/>
+    </table>
+</schema>

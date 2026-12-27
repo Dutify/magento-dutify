@@ -1,0 +1,26 @@
+<?php
+/**
+ * Copyright © Dutify. All rights reserved.
+ * See LICENSE.txt for license details.
+ */
+declare(strict_types=1);
+
+/** @var \Dutify\LandedCost\Block\Adminhtml\Sales\ItemHsCode $block */
+/** @var \Magento\Framework\Escaper $escaper */
+$hsCodes = $block->getHsCodes();
+?>
+<?php if ($hsCodes): ?>
+    <tr class="dutify-hs-code">
+        <td colspan="100">
+            <?php foreach ($hsCodes as $hsCode): ?>
+                <div>
+                    <strong><?= $escaper->escapeHtml(__('HS Code')) ?>:</strong>
+                    <?= $escaper->escapeHtml($hsCode['code']) ?>
+                    <?php if ($hsCode['name'] !== ''): ?>
+                        (<?= $escaper->escapeHtml($hsCode['name']) ?>)
+                    <?php endif; ?>
+                </div>
+            <?php endforeach; ?>
+        </td>
+    </tr>
+<?php endif; ?>

@@ -1,0 +1,29 @@
+{
+    "name": "dutify/module-landed-cost-graph-ql",
+    "description": "GraphQL support for Dutify duties & import taxes on Magento Open Source and Adobe Commerce.",
+    "type": "magento2-module",
+    "license": "OSL-3.0",
+    "homepage": "https://dutify.com",
+    "support": {
+        "email": "support@dutify.com",
+        "docs": "https://docs.dutify.com"
+    },
+    "require": {
+        "php": "~8.2.0||~8.3.0||~8.4.0||~8.5.0",
+        "dutify/module-landed-cost": "^1.0",
+        "magento/framework": "^103.0.7",
+        "magento/module-graph-ql": "^100.4.7",
+        "magento/module-quote": "^101.2.7",
+        "magento/module-quote-graph-ql": "^100.4.7",
+        "magento/module-sales": "^103.0.7",
+        "magento/module-sales-graph-ql": "^100.4.7"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Dutify\\LandedCostGraphQl\\": ""
+        }
+    }
+}

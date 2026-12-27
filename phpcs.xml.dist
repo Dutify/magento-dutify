@@ -8,4 +8,15 @@
     <arg name="colors"/>
     <arg value="sp"/>
     <rule ref="Magento2"/>
+    <!-- Magento's nested layout and schema XML does not fit in 120 columns. -->
+    <rule ref="Generic.Files.LineLength">
+        <exclude-pattern>*.xml</exclude-pattern>
+    </rule>
+    <!-- Typed test properties do not need a docblock each. -->
+    <rule ref="Magento2.Commenting.ClassPropertyPHPDocFormatting">
+        <exclude-pattern>*/Test/*</exclude-pattern>
+    </rule>
+    <rule ref="Magento2.Exceptions.ThrowCatch">
+        <exclude-pattern>*/Test/*</exclude-pattern>
+    </rule>
 </ruleset>
