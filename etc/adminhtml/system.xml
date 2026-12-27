@@ -14,11 +14,11 @@
             <resource>Dutify_LandedCost::config</resource>
             <group id="general" translate="label" type="text" sortOrder="10" showInDefault="1" showInWebsite="1" showInStore="1">
                 <label>General</label>
-                <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" canRestore="1">
+                <field id="enabled" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1">
                     <label>Enabled</label>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
-                <field id="api_key" translate="label comment" type="obscure" sortOrder="20" showInDefault="1" showInWebsite="1" canRestore="1">
+                <field id="api_key" translate="label comment" type="obscure" sortOrder="20" showInDefault="1" showInWebsite="1">
                     <label>API Key</label>
                     <comment><![CDATA[Find it in your Dutify account under API settings. The key is checked with Dutify when you save.]]></comment>
                     <backend_model>Dutify\LandedCost\Model\Config\Backend\ApiKey</backend_model>
