@@ -30,55 +30,55 @@
             </group>
             <group id="calculation" translate="label" type="text" sortOrder="20" showInDefault="1" showInWebsite="1" showInStore="1">
                 <label>Calculation</label>
-                <field id="ship_from_country" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" canRestore="1">
+                <field id="ship_from_country" translate="label comment" type="select" sortOrder="10" showInDefault="1" showInWebsite="1">
                     <label>Ship-from Country</label>
                     <comment><![CDATA[Leave empty to use the country in Sales &gt; Shipping Settings &gt; Origin.]]></comment>
                     <source_model>Magento\Directory\Model\Config\Source\Country</source_model>
                     <can_be_empty>1</can_be_empty>
                 </field>
-                <field id="restrict_destinations" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1" canRestore="1">
+                <field id="restrict_destinations" translate="label comment" type="select" sortOrder="20" showInDefault="1" showInWebsite="1">
                     <label>Restrict Destination Countries</label>
                     <comment><![CDATA[When set to No, duties are calculated for every international destination.]]></comment>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
-                <field id="allowed_countries" translate="label" type="multiselect" sortOrder="30" showInDefault="1" showInWebsite="1" canRestore="1">
+                <field id="allowed_countries" translate="label" type="multiselect" sortOrder="30" showInDefault="1" showInWebsite="1">
                     <label>Calculate For These Countries</label>
                     <source_model>Magento\Directory\Model\Config\Source\Country</source_model>
                     <can_be_empty>1</can_be_empty>
                     <depends><field id="restrict_destinations">1</field></depends>
                 </field>
-                <field id="include_duty" translate="label" type="select" sortOrder="40" showInDefault="1" showInWebsite="1" canRestore="1">
+                <field id="include_duty" translate="label" type="select" sortOrder="40" showInDefault="1" showInWebsite="1">
                     <label>Include Duty</label>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
-                <field id="include_sales_tax" translate="label" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" canRestore="1">
+                <field id="include_sales_tax" translate="label" type="select" sortOrder="50" showInDefault="1" showInWebsite="1">
                     <label>Include Import Tax (VAT/GST)</label>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
-                <field id="include_additional_taxes" translate="label" type="select" sortOrder="60" showInDefault="1" showInWebsite="1" canRestore="1">
+                <field id="include_additional_taxes" translate="label" type="select" sortOrder="60" showInDefault="1" showInWebsite="1">
                     <label>Include Additional Taxes and Charges</label>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
-                <field id="include_excise" translate="label" type="select" sortOrder="70" showInDefault="1" showInWebsite="1" canRestore="1">
+                <field id="include_excise" translate="label" type="select" sortOrder="70" showInDefault="1" showInWebsite="1">
                     <label>Include Excise</label>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
-                <field id="use_preferential_rates" translate="label comment" type="select" sortOrder="80" showInDefault="1" showInWebsite="1" canRestore="1">
+                <field id="use_preferential_rates" translate="label comment" type="select" sortOrder="80" showInDefault="1" showInWebsite="1">
                     <label>Use Preferential Rates</label>
                     <comment><![CDATA[Only turn this on if you can provide a certificate of origin for your goods.]]></comment>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
                 </field>
-                <field id="default_transport_mode" translate="label" type="select" sortOrder="90" showInDefault="1" showInWebsite="1" canRestore="1">
+                <field id="default_transport_mode" translate="label" type="select" sortOrder="90" showInDefault="1" showInWebsite="1">
                     <label>Default Transport Mode</label>
                     <source_model>Dutify\LandedCost\Model\Config\Source\TransportMode</source_model>
                 </field>
-                <field id="transport_mode_map" translate="label comment" sortOrder="100" showInDefault="1" showInWebsite="1" canRestore="1">
+                <field id="transport_mode_map" translate="label comment" sortOrder="100" showInDefault="1" showInWebsite="1">
                     <label>Transport Mode by Carrier</label>
                     <comment><![CDATA[Carriers not listed here use the default transport mode.]]></comment>
                     <frontend_model>Dutify\LandedCost\Block\Adminhtml\System\Config\TransportModeMap</frontend_model>
                     <backend_model>Magento\Config\Model\Config\Backend\Serialized\ArraySerialized</backend_model>
                 </field>
-                <field id="calculate_on_cart" translate="label comment" type="select" sortOrder="110" showInDefault="1" showInWebsite="1" canRestore="1">
+                <field id="calculate_on_cart" translate="label comment" type="select" sortOrder="110" showInDefault="1" showInWebsite="1">
                     <label>Calculate on Cart Page</label>
                     <comment><![CDATA[When set to No, shipping estimates on the cart page do not include duties, which uses fewer Dutify credits. Set to Yes if you offer Apple Pay or Google Pay on the cart page.]]></comment>
                     <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
@@ -86,7 +86,7 @@
             </group>
             <group id="checkout" translate="label" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
                 <label>Checkout</label>
-                <field id="mode" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1" canRestore="1">
+                <field id="mode" translate="label" type="select" sortOrder="10" showInDefault="1" showInWebsite="1">
                     <label>Who Pays Duties</label>
                     <source_model>Dutify\LandedCost\Model\Config\Source\Mode</source_model>
                 </field>
@@ -94,7 +94,7 @@
                     <label>Duties and Taxes Label</label>
                     <depends><field id="mode">ddp</field></depends>
                 </field>
-                <field id="handling_label" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                <field id="handling_label" translate="label comment" type="text" sortOrder="30" showInDefault="1" showInWebsite="1" showInStore="1">
                     <label>Handling Fee Label</label>
                     <comment><![CDATA[Leave empty to include any Dutify handling fee in the duties and taxes line.]]></comment>
                     <depends><field id="mode">ddp</field></depends>
@@ -103,7 +103,7 @@
                     <label>Estimate Label</label>
                     <depends><field id="mode">ddu</field></depends>
                 </field>
-                <field id="on_failure" translate="label" type="select" sortOrder="50" showInDefault="1" showInWebsite="1" canRestore="1">
+                <field id="on_failure" translate="label" type="select" sortOrder="50" showInDefault="1" showInWebsite="1">
                     <label>If Duties Cannot Be Calculated</label>
                     <source_model>Dutify\LandedCost\Model\Config\Source\FailureAction</source_model>
                 </field>
