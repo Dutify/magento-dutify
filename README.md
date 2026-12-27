@@ -2,7 +2,7 @@
 
 Duties and import taxes at checkout for **Magento Open Source** and **Adobe Commerce** (on-premises and cloud infrastructure), powered by the [Dutify](https://dutify.com) landed cost API.
 
-> **Status:** in development. See [PLAN.md](PLAN.md) for the v1 scope.
+See the [merchant guide](https://docs.dutify.com/docs/magento) for setup and everyday use, and the [changelog](CHANGELOG.md) for what's new.
 
 The module adds an **Import duties & taxes** line to the cart and checkout totals for international orders. Magento works out shipping as usual. The module sends the cart, the destination and the shipping cost to Dutify, and charges the result (DDP) or shows it as an estimate (DDU). Billing is between the merchant and Dutify: you need a Dutify plan that includes API access.
 

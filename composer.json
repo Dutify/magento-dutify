@@ -2,11 +2,29 @@
     "name": "dutify/module-landed-cost",
     "description": "Dutify duties & import taxes at checkout for Magento Open Source and Adobe Commerce.",
     "type": "magento2-module",
-    "license": "OSL-3.0",
+    "keywords": [
+        "magento2",
+        "adobe-commerce",
+        "duties",
+        "import-tax",
+        "customs",
+        "landed-cost",
+        "cross-border",
+        "hs-code"
+    ],
     "homepage": "https://dutify.com",
+    "license": "OSL-3.0",
+    "authors": [
+        {
+            "name": "Dutify",
+            "email": "support@dutify.com",
+            "homepage": "https://dutify.com"
+        }
+    ],
     "support": {
         "email": "support@dutify.com",
-        "docs": "https://docs.dutify.com"
+        "docs": "https://docs.dutify.com/docs/magento",
+        "issues": "https://github.com/Dutify/magento-dutify/issues"
     },
     "require": {
         "php": "~8.2.0||~8.3.0||~8.4.0||~8.5.0",

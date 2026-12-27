@@ -19,7 +19,7 @@ A PHP module (`Dutify_LandedCost`, composer `dutify/module-landed-cost`) that ru
 | Customs value per item | The price after cart discounts: `(base_row_total − base_discount_amount + base_discount_tax_compensation_amount) / qty`, excluding tax. woo-dutify sends the list price; this is deliberately different. |
 | When to calculate | By default, only once a shipping method is selected, which avoids a zero-shipping call followed by a second one. Merchants can enable calculation on the cart page estimate. |
 | Currency | Base currency in and out. Magento converts to the quote currency for display. |
-| Front ends in v1 | Luma and GraphQL. Hyvä comes in v1.1 as a separate compat package. |
+| Front ends in v1 | Luma and GraphQL. Hyvä is on hold (decided 2026-12-27): it would be a separate compat package, and testing its checkout needs a paid Hyvä Checkout license. |
 | License | OSL-3.0, the same as Magento core. |
 
 ## Configuration
@@ -129,7 +129,7 @@ Origin comes from the native `country_of_manufacture` attribute.
 6. **Hardening and release:** failure modes, integration tests in CI, docs.dutify.com page, Packagist 1.0.0. *(Failure modes and integration tests built 2026-12-27. Still to do: turn on CircleCI, a test with a live API key, docs page, Packagist release.)*
 
 **After v1:**
-- Hyvä compat package.
+- Hyvä compat package, if merchants ask for it.
 - An admin "Recalculate duties" action.
 - An optional carrier-rate mode that puts duties into the shipping rate.
 - Live DHL/FedEx rates via `dutify_carriers`.
