@@ -5,6 +5,7 @@
 /packages export-ignore
 /Test export-ignore
 /PLAN.md export-ignore
+/SECURITY.md export-ignore
 /phpcs.xml.dist export-ignore
 /phpstan.neon.dist export-ignore
 /phpunit.xml.dist export-ignore
