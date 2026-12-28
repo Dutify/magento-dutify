@@ -52,6 +52,13 @@ Dutify calculates duties once the customer has entered an address and chosen a s
 
 Duties are based on what the customer pays: product prices after discounts and without tax, plus the shipping cost.
 
+## Paying with PayPal from the cart page
+
+If you use PayPal Express Checkout, customers can pay in two places:
+
+* **At checkout** - the total in PayPal already includes duties.
+* **With the PayPal button on the cart page** - your store doesn't have the customer's full address yet, so PayPal first shows the total without duties. The customer then returns to the **Review Order** page in your store, where duties are added. They place the order there, and PayPal charges the total shown on that page.
+
 ## Duties don't appear at checkout
 
 Check the following:
