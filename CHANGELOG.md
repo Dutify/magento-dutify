@@ -2,7 +2,7 @@
 
 Both packages, `dutify/module-landed-cost` and `dutify/module-landed-cost-graph-ql`, share one version number.
 
-## 1.0.0 (unreleased)
+## 1.0.0 (2026-12-29)
 
 First release, for Magento Open Source and Adobe Commerce 2.4.7, 2.4.8 and 2.4.9.
 
