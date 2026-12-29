@@ -1,10 +1,9 @@
 {
     "name": "dutify/module-landed-cost-graph-ql",
-    "description": "GraphQL support for Dutify duties & import taxes on Magento Open Source and Adobe Commerce.",
+    "description": "GraphQL support for Dutify duties & import taxes on Magento Open Source.",
     "type": "magento2-module",
     "keywords": [
         "magento2",
-        "adobe-commerce",
         "duties",
         "import-tax",
         "customs",

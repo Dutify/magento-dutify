@@ -4,7 +4,7 @@ Both packages, `dutify/module-landed-cost` and `dutify/module-landed-cost-graph-
 
 ## 1.0.0 (2026-12-29)
 
-First release, for Magento Open Source and Adobe Commerce 2.4.7, 2.4.8 and 2.4.9.
+First release, for Magento Open Source 2.4.7, 2.4.8 and 2.4.9.
 
 - Duties and import taxes at checkout, either charged (DDP) or shown as an estimate (DDU)
 - Luma cart, checkout and multishipping, and GraphQL through a separate package

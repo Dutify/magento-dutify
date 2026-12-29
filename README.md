@@ -1,6 +1,6 @@
 # Dutify for Magento
 
-Duties and import taxes at checkout for **Magento Open Source** and **Adobe Commerce** (on-premises and cloud infrastructure), powered by the [Dutify](https://dutify.com) landed cost API.
+Duties and import taxes at checkout for **Magento Open Source**, powered by the [Dutify](https://dutify.com) landed cost API.
 
 See the [merchant guide](https://docs.dutify.com/docs/magento) for setup and everyday use, and the [changelog](CHANGELOG.md) for what's new.
 
@@ -8,9 +8,11 @@ The module adds an **Import duties & taxes** line to the cart and checkout total
 
 ## Requirements
 
-- Magento Open Source or Adobe Commerce 2.4.7, 2.4.8 or 2.4.9 (Mage-OS also works)
+- Magento Open Source 2.4.7, 2.4.8 or 2.4.9 (Mage-OS also works)
 - PHP 8.2 – 8.5, as supported by your Magento version
 - A Dutify API key from [dutify.com](https://dutify.com)
+
+It should also install on Adobe Commerce 2.4, on-premises or on cloud infrastructure, but we haven't tested it there yet. Please [contact us](https://dutify.com/contact-us) first. Adobe Commerce as a Cloud Service isn't supported.
 
 ## Installation
 

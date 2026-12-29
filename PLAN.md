@@ -6,7 +6,7 @@ A PHP module (`Dutify_LandedCost`, composer `dutify/module-landed-cost`) that ru
 - The module adds a duties total line after Magento has calculated shipping, and sends that shipping cost to `POST /api/v1/landed_cost_calculator`.
 - Nothing runs on Dutify's side apart from the existing API.
 
-**Targets:** Magento Open Source and Adobe Commerce on-prem/PaaS, versions 2.4.7, 2.4.8 and 2.4.9, on PHP 8.2–8.5. Mage-OS works too.
+**Targets:** Magento Open Source 2.4.7, 2.4.8 and 2.4.9, on PHP 8.2–8.5. Mage-OS works too. Adobe Commerce on-prem/PaaS should work, but it's untested, so we don't advertise it (decided 2026-12-29). Gift cards, store credit and reward points need checking first.
 
 **Out of scope:** Adobe Commerce as a Cloud Service (SaaS) can't install PHP modules. It needs an App Builder app on the custom-fees webhook, and we'll build that if a customer asks.
 

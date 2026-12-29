@@ -1,10 +1,9 @@
 {
     "name": "dutify/module-landed-cost",
-    "description": "Dutify duties & import taxes at checkout for Magento Open Source and Adobe Commerce.",
+    "description": "Dutify duties & import taxes at checkout for Magento Open Source.",
     "type": "magento2-module",
     "keywords": [
         "magento2",
-        "adobe-commerce",
         "duties",
         "import-tax",
         "customs",
