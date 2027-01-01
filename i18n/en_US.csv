@@ -31,7 +31,7 @@
 "Dutify returned an error (HTTP %1).","Dutify returned an error (HTTP %1)."
 "Dutify returned an unexpected response.","Dutify returned an unexpected response."
 "Estimate Label","Estimate Label"
-"Find it on dutify.com under Account > API Access. The key is checked with Dutify when you save.","Find it on dutify.com under Account > API Access. The key is checked with Dutify when you save."
+"Find it on dutify.com under Account > API keys. The key is checked with Dutify when you save.","Find it on dutify.com under Account > API keys. The key is checked with Dutify when you save."
 "HS Code","HS Code"
 "Handling Fee Label","Handling Fee Label"
 "If Duties Cannot Be Calculated","If Duties Cannot Be Calculated"

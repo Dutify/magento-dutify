@@ -4,7 +4,7 @@ Find the duties, taxes and HS codes for each order, and refund duties when a cus
 
 ## Duties on the order
 
-Open an order under **Sales → Orders**. The duties and taxes your customer paid are in **Order Totals**, and a note under **Notes for this Order** shows what they're made of. Customers can't see this note.
+Open an order under **Sales → Orders**. The duties and taxes your customer paid are in **Order Totals**, and a note under **Notes for this Order** shows what they're made of. The note lists everything Dutify calculated, including anything you've chosen not to charge. Customers can't see this note.
 
 ![Duties in the order totals and the order note](images/order.jpg)
 
@@ -25,7 +25,7 @@ Duties and taxes are charged in full on the first invoice, the same way Magento 
 ## Refunding duties
 
 1. Open the order and click **Credit Memo**.
-2. Under **Refund Totals**, change **Refund Duties & Taxes** to the amount you want to give back. It starts at everything that hasn't been refunded yet, so set it to `0` to keep the duties.
+2. Under **Refund Totals**, change **Refund Duties & Taxes** (**Refund Duties, Taxes & Handling Fee** if the order has a separate handling fee) to the amount you want to give back. It starts at everything that hasn't been refunded yet, so set it to `0` to keep the duties.
 3. Click **Update Totals**, then complete the refund.
 
 ![The duties amount in a credit memo](images/refund.jpg)
@@ -57,4 +57,4 @@ When you edit or reorder an order in the Magento admin, duties are calculated ag
 
 ## Auditing calculations
 
-Dutify saves every calculation, with each tax and explanatory notes. To open it, log in to [Dutify](https://dutify.com/accounts/login) and click **View the calculation in Dutify** in the order note. You can also find it under **Account → Landed Cost Calculations**.
+Dutify saves every calculation, with each tax and explanatory notes. To open it, log in to [Dutify](https://dutify.com/accounts/login) and click **View the calculation in Dutify** in the order note. You can also find it under **Account → Landed cost calculations**.

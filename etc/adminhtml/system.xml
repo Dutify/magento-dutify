@@ -20,7 +20,7 @@
                 </field>
                 <field id="api_key" translate="label comment" type="obscure" sortOrder="20" showInDefault="1" showInWebsite="1">
                     <label>API Key</label>
-                    <comment><![CDATA[Find it on dutify.com under Account &gt; API Access. The key is checked with Dutify when you save.]]></comment>
+                    <comment><![CDATA[Find it on dutify.com under Account &gt; API keys. The key is checked with Dutify when you save.]]></comment>
                     <backend_model>Dutify\LandedCost\Model\Config\Backend\ApiKey</backend_model>
                 </field>
                 <field id="usage" translate="label" type="note" sortOrder="30" showInDefault="1" showInWebsite="1">
