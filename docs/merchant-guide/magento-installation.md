@@ -47,7 +47,7 @@ It adds a `dutify_landed_cost` field to cart prices and order totals.
 
 You need a Dutify [plan](https://dutify.com/pricing) with API access.
 
-1. On [Dutify.com](https://dutify.com/), go to **Account → API Access** and copy your API key.
+1. On [Dutify.com](https://dutify.com/), go to **Account → API keys** and copy your API key.
 2. In the Magento admin, go to **Stores → Configuration → Sales → Dutify**.
 3. Paste the key into **API Key**.
 4. Set **Enabled** to **Yes** and click **Save Config**.

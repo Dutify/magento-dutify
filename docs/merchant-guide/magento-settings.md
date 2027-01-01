@@ -13,7 +13,7 @@ If you have several websites, use **Scope** at the top left to give each one its
 
 * **Enabled** - turns the extension on or off.
 * **API Key** - your Dutify API key. It's stored encrypted and checked with Dutify when you save.
-* **Usage This Month** - how many calculations you've used and have left. It can take up to an hour to update.
+* **Usage This Month** - how many calculations you've used and have left. It can take a few minutes to update.
 
 ## Calculation
 
@@ -42,7 +42,7 @@ If you have several websites, use **Scope** at the top left to give each one its
   * **Charge at checkout (DDP)** - duties and taxes are part of the order total.
   * **Show an estimate, buyer pays on delivery (DDU)** - the amount is shown below the order total and isn't charged.
 * **Duties and Taxes Label** - the name of the line in the cart and checkout.
-* **Handling Fee Label** - if you've set up a [handling fee](handling-fees) in Dutify, enter a label to show it on its own line. Leave it empty to include it in the duties and taxes line.
+* **Handling Fee Label** - if you've set up a [handling fee](handling-fees) in Dutify, enter a label to show it on its own line. Leave it empty to include it in the duties and taxes line. Handling fees aren't included when you show duties as an estimate (DDU).
 * **Estimate Label** - the name of the line when you show an estimate.
 * **If Duties Cannot Be Calculated** - choose whether orders still go through without duties, or are stopped, when Dutify can't provide a result.
 
